@@ -1,0 +1,46 @@
+<Window x:Class="RPGCharacterGenerator.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Генератор персонажа RPG" Height="450" Width="600"
+        Background="#1E1E2E" Loaded="Window_Loaded">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Создание персонажа" FontSize="24" FontWeight="Bold" 
+                   Foreground="#CDD6F4" HorizontalAlignment="Center" Margin="0,0,0,15"/>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" 
+                    HorizontalAlignment="Center" Margin="0,0,0,15">
+            <TextBlock Text="Класс:" Foreground="#A6ADC8" VerticalAlignment="Center" Margin="0,0,10,0"/>
+            <ComboBox x:Name="ClassComboBox" Width="150">
+                <ComboBoxItem Content="Воин" IsSelected="True"/>
+                <ComboBoxItem Content="Маг"/>
+                <ComboBoxItem Content="Лучник"/>
+                <ComboBoxItem Content="Вор"/>
+            </ComboBox>
+            <Button x:Name="GenerateNameButton" Content="Сгенерировать имя" Width="150" 
+                    Margin="15,0,0,0" Background="#CBA6F7" Foreground="#1E1E2E" FontWeight="Bold"/>
+        </StackPanel>
+
+        <StackPanel x:Name="StatsPanel" Grid.Row="2" Margin="0,0,0,15">
+            <TextBlock Text="Характеристики" Foreground="#CDD6F4" FontWeight="Bold" Margin="0,0,0,10"/>
+            <TextBlock x:Name="TxtStrength" Foreground="#A6ADC8" Margin="0,2" Text="Сила: 0"/>
+            <TextBlock x:Name="TxtAgility" Foreground="#A6ADC8" Margin="0,2" Text="Ловкость: 0"/>
+            <TextBlock x:Name="TxtIntellect" Foreground="#A6ADC8" Margin="0,2" Text="Интеллект: 0"/>
+            <TextBlock x:Name="TxtStamina" Foreground="#A6ADC8" Margin="0,2" Text="Выносливость: 0"/>
+            <TextBlock x:Name="TxtLuck" Foreground="#A6ADC8" Margin="0,2" Text="Удача: 0"/>
+            <TextBlock x:Name="TxtCharisma" Foreground="#A6ADC8" Margin="0,2" Text="Харизма: 0"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="3">
+            <TextBlock Text="Стартовый инвентарь" Foreground="#CDD6F4" FontWeight="Bold" Margin="0,0,0,10"/>
+            <ListBox x:Name="InventoryListBox" Background="#313244" 
+                     Foreground="#CDD6F4" BorderThickness="0" Height="150"/>
+        </StackPanel>
+    </Grid>
+</Window>
